@@ -1,0 +1,22 @@
+import { handleDownloadCommand } from '../utils/downloadCommand.js';
+
+export default {
+    name: 'snapchat',
+    aliases: ['snap'],
+    description: 'Download Snapchat media from a link',
+    category: 'download',
+    prefix: '.',
+
+    async execute(sock, msg, messageData, args) {
+        await handleDownloadCommand({
+            provider: 'snapchat',
+            format: 'mp4',
+            sock,
+            msg,
+            messageData,
+            args,
+            usage: '.snapchat <media url>',
+            example: '.snapchat https://www.snapchat.com/p/123'
+        });
+    }
+};
