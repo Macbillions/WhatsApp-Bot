@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -12,9 +13,12 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Deploy to Railway
-        uses: JustinBeckwith/deploy-to-railway@v1
+        uses: bervProject/railway-deploy@main
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        with:
+          service: ${{ secrets.RAILWAY_SERVICE_NAME }}
+          detach: true
 
       - name: Deployment Status
         run: echo "✅ Bot deployed to Railway successfully!"
